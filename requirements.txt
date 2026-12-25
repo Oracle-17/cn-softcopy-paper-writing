@@ -1,0 +1,7 @@
+# 必装：check_docx.py / add_watermark.py 依赖
+python-docx>=1.1.0
+reportlab>=4.0.0
+pypdf>=5.0.0
+
+# 可选：clean_source.py 用 black 折行（未安装时自动跳过）
+# black>=24.0.0
