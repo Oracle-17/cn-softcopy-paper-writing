@@ -84,7 +84,7 @@ description: "中国软著材料 / 毕业论文 / 技术方案写作助手。覆
 ### 第 5 步 排版与生成
 
 - 生成 DOCX：见 `references/docx-pitfalls.md`（里面全是踩过的坑，必读）。
-- 插图：截图必须真实运行界面，`widget.grab()`；图片段落 `line_spacing = 1.0`；不要带任务栏。
+- 插图：截图必须来自真实运行界面（如 Qt 的 `widget.grab()` 或系统截图工具）；图片段落 `line_spacing = 1.0`；不要带任务栏。
 - 代码文档：先用 `scripts/clean_source.py` 去注释空行，再分页。
 
 ### 第 6 步 清痕（仅清无效元数据）
@@ -143,6 +143,10 @@ description: "中国软著材料 / 毕业论文 / 技术方案写作助手。覆
 - `scripts/clean_source.py` — 去注释、去空行、去 docstring，输出可提交源码
 - `scripts/add_watermark.py` — 给 PDF 批量加水印（reportlab + pypdf）
 - `scripts/check_docx.py` — 检查文档属性、金额一致性、残留词
+
+## 适用宿主（Agent Skills 通用）
+
+本技能遵循 Agent Skills 开放标准（`SKILL.md` + YAML frontmatter `name`/`description`），同一份目录可直接用于 Claude Code、OpenAI Codex CLI、DeepSeek Harness（DSH）、Gemini CLI、OpenCode、GitHub Copilot、WorkBuddy 等任何支持该标准的宿主。各宿主技能目录与安装方式见 `README.md`；一键安装可用 `python scripts/install.py --target all`。
 
 ## 需要说明的边界
 

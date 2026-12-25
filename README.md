@@ -46,16 +46,49 @@
 └── scripts/
     ├── clean_source.py            # 去注释 / 空行 / docstring，输出可提交源码
     ├── add_watermark.py           # 给 PDF 批量加水印
-    └── check_docx.py              # 检查 DOCX 元数据、金额一致性、残留词
+    ├── check_docx.py              # 检查 DOCX 元数据、金额一致性、残留词
+    └── install.py                 # 一键安装到多个宿主技能目录
 ```
 
-## 快速开始
+## 多软件兼容（Agent Skills 标准）
 
-将整个目录放入你的技能目录即可被识别：
+本技能遵循 **Agent Skills 开放标准**（一个带 YAML frontmatter 的 `SKILL.md` + `scripts/` + `references/`），同一份目录可被下列软件直接加载，无需为每个软件改写：
 
-- WorkBuddy / Claude Code：`~/.workbuddy/skills/` 或项目级 `.workbuddy/skills/`
+| 软件 | 是什么 | 个人技能目录 | 调用方式 |
+|---|---|---|---|
+| **Claude Code** | Anthropic 的终端编程 Agent | `~/.claude/skills/` | 自动发现，或 `/skills` 浏览 |
+| **OpenAI Codex**（CLI / IDE 扩展 / ChatGPT 桌面端） | OpenAI 的编程 Agent，能在本地改代码、跑测试 | `~/.agents/skills/`（旧版兼容 `~/.codex/skills/`） | `/skills` 浏览，`$cn-softcopy-paper-writing` 显式调用 |
+| **DeepSeek Harness（DSH）** | DeepSeek 开源的智能体运行时（「一切皆插件」、模型无关，可接 40+ 家模型） | 装 `dsh-agent-skills` 插件后自动扫描 `~/.agents/`、`~/.claude/`、`~/.codex/`、`~/.config/opencode/`、`~/.gemini/` 下的 `skills/` | 设置 → Agent Skills 里启用 |
+| **Gemini CLI** | Google 的终端 AI Agent | `~/.gemini/skills/` | 自动发现 |
+| **OpenCode** | 开源终端编程 Agent | `~/.config/opencode/skills/` | 自动发现 |
+| **GitHub Copilot**（VS Code / CLI） | GitHub 的 AI 编程助手 | `~/.copilot/skills/`（项目级 `.github/skills/`） | 聊天 / Agent 模式自动发现 |
+| **WorkBuddy** | 腾讯的桌面 AI 工作台 | `~/.workbuddy/skills/` | 对话中自动触发 |
 
-触发词示例：`软著`、`软件著作权`、`用户手册`、`源代码文档`、`AIGC`、`去AI化`、`论文`、`技术方案`、`报价单`。
+> 通用规则：**安装后的文件夹名必须与技能名一致**，即 `cn-softcopy-paper-writing/`（对应 `SKILL.md` 里的 `name`），否则部分宿主会静默忽略。
+
+### 安装
+
+```bash
+# 方式一：直接克隆到目标宿主目录（目录名即技能名）
+git clone https://github.com/Oracle-17/cn-softcopy-paper-writing.git ~/.claude/skills/cn-softcopy-paper-writing
+# 换成 ~/.agents/skills/...（Codex）、~/.gemini/skills/...（Gemini）等即可
+
+# 方式二：用安装脚本一次拷到多个宿主（--force 覆盖旧版本）
+python scripts/install.py --target all
+python scripts/install.py --target claude,codex --force
+python scripts/install.py --list        # 只查看各宿主目标路径
+```
+
+Windows PowerShell 示例：
+
+```powershell
+git clone https://github.com/Oracle-17/cn-softcopy-paper-writing.git "$HOME\.claude\skills\cn-softcopy-paper-writing"
+python scripts/install.py --target claude,codex
+```
+
+### 触发词
+
+`软著`、`软件著作权`、`用户手册`、`源代码文档`、`AIGC`、`去AI化`、`论文`、`技术方案`、`报价单`；英文：`China software copyright filing`、`user manual`、`de-AI rewriting`、`AIGC detection`、`thesis writing`、`technical proposal`、`quotation`。
 
 ### 依赖
 

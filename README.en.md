@@ -44,16 +44,48 @@ An AI skill package (Skill) for Chinese-language writing workflows. It chains to
 └── scripts/
     ├── clean_source.py            # Strip comments / blank lines / docstrings for submission
     ├── add_watermark.py           # Batch-watermark PDFs
-    └── check_docx.py              # Check DOCX metadata, amount consistency, residual terms
+    ├── check_docx.py              # Check DOCX metadata, amount consistency, residual terms
+    └── install.py                 # One-command install to multiple host skill folders
 ```
 
-## Quick Start
+## Cross-Tool Compatibility (Agent Skills standard)
 
-Drop this directory into your skills folder:
+This skill follows the **Agent Skills open standard** (a `SKILL.md` with YAML frontmatter + `scripts/` + `references/`). The same folder works in any compatible host:
 
-- WorkBuddy / Claude Code: `~/.workbuddy/skills/` or project-level `.workbuddy/skills/`
+| Tool | What it is | Personal skills folder | How to invoke |
+|---|---|---|---|
+| **Claude Code** | Anthropic's terminal coding agent | `~/.claude/skills/` | Auto-discovered, or browse with `/skills` |
+| **OpenAI Codex** (CLI / IDE extension / ChatGPT desktop) | OpenAI's coding agent that edits code and runs tests locally | `~/.agents/skills/` (legacy: `~/.codex/skills/`) | `/skills`, or `$cn-softcopy-paper-writing` |
+| **DeepSeek Harness (DSH)** | DeepSeek's open-source agent runtime (plugin-based, model-agnostic, 40+ providers) | With the `dsh-agent-skills` plugin it scans `skills/` under `~/.agents/`, `~/.claude/`, `~/.codex/`, `~/.config/opencode/`, `~/.gemini/` | Enable under Settings → Agent Skills |
+| **Gemini CLI** | Google's terminal AI agent | `~/.gemini/skills/` | Auto-discovered |
+| **OpenCode** | Open-source terminal coding agent | `~/.config/opencode/skills/` | Auto-discovered |
+| **GitHub Copilot** (VS Code / CLI) | GitHub's AI coding assistant | `~/.copilot/skills/` (project: `.github/skills/`) | Auto-discovered in chat / agent mode |
+| **WorkBuddy** | Tencent's desktop AI workspace | `~/.workbuddy/skills/` | Triggered in conversation |
 
-Example trigger words (Chinese): `软著`, `软件著作权`, `用户手册`, `源代码文档`, `AIGC`, `去AI化`, `论文`, `技术方案`, `报价单`.
+> Rule of thumb: the installed folder name **must match the skill name** — `cn-softcopy-paper-writing/` (the `name` in `SKILL.md`).
+
+### Install
+
+```bash
+# Option 1: clone straight into the host's skills folder
+git clone https://github.com/Oracle-17/cn-softcopy-paper-writing.git ~/.claude/skills/cn-softcopy-paper-writing
+
+# Option 2: copy to multiple hosts with the helper script
+python scripts/install.py --target all
+python scripts/install.py --target claude,codex --force
+python scripts/install.py --list
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/Oracle-17/cn-softcopy-paper-writing.git "$HOME\.claude\skills\cn-softcopy-paper-writing"
+python scripts/install.py --target claude,codex
+```
+
+### Trigger Words
+
+`软著`, `软件著作权`, `用户手册`, `源代码文档`, `AIGC`, `去AI化`, `论文`, `技术方案`, `报价单`; English: `China software copyright filing`, `user manual`, `de-AI rewriting`, `AIGC detection`, `thesis writing`, `technical proposal`, `quotation`.
 
 ### Dependencies
 

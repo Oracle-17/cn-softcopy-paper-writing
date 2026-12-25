@@ -95,7 +95,7 @@ for i in range(len(pdf)):
     pdf[i].render(scale=1.5).to_pil().save(f"p{i+1}.png")
 ```
 
-然后用 ViewImage 逐页看（不要整页转文字，转不出来）。
+然后用能看图的工具或直接打开图片逐页查看（不要整页转文字，转不出来）。
 
 ## 六、按片段定位的实操要点
 
